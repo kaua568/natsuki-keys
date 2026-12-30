@@ -15,11 +15,89 @@ app.get("/gerar", (req, res) => {
     const key = criarKey();
     res.send(`
         <html>
-        <head><title>Natsuki Key</title></head>
-        <body style="background:#121216;color:white;font-family:Arial;text-align:center;padding-top:80px;">
-            <h1>Sua Key é:</h1>
-            <h2 style="color:#00ff88;">${key}</h2>
-            <p>Copie e cole no script. Vale por 24 horas.</p>
+        <head>
+            <title>Natsuki Key</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <style>
+                body {
+                    margin: 0;
+                    height: 100vh;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: #121216;
+                    font-family: 'Arial', sans-serif;
+                    color: white;
+                    overflow: hidden;
+                }
+                .bg {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: url("https://i.imgur.com/OrJXjUp.png") no-repeat center center/cover;
+                    opacity: 0.35;
+                    z-index: -1;
+                }
+                .card {
+                    background: rgba(20, 20, 25, 0.85);
+                    padding: 30px 40px;
+                    border-radius: 16px;
+                    border: 1px solid #2a2a35;
+                    box-shadow: 0 0 30px rgba(0, 255, 100, 0.15);
+                    text-align: center;
+                    max-width: 90%;
+                }
+                h1 {
+                    font-size: 20px;
+                    margin-bottom: 10px;
+                    color: #e0e0e0;
+                }
+                .key {
+                    font-size: 28px;
+                    font-weight: bold;
+                    color: #00ff88;
+                    letter-spacing: 2px;
+                    margin: 15px 0;
+                    text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+                }
+                p {
+                    font-size: 13px;
+                    color: #aaa;
+                    margin-bottom: 20px;
+                }
+                button {
+                    background: #2d8c41;
+                    border: none;
+                    padding: 12px 24px;
+                    border-radius: 8px;
+                    color: white;
+                    font-weight: bold;
+                    font-size: 14px;
+                    cursor: pointer;
+                    transition: 0.2s;
+                }
+                button:hover {
+                    background: #37b353;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="bg"></div>
+            <div class="card">
+                <h1>Sua Key é:</h1>
+                <div class="key" id="key">${key}</div>
+                <p>Copie e cole no script. Vale por 24 horas.</p>
+                <button onclick="copiar()">Copiar Key</button>
+            </div>
+            <script>
+                function copiar() {
+                    const key = document.getElementById("key").innerText;
+                    navigator.clipboard.writeText(key);
+                    alert("Key copiada!");
+                }
+            </script>
         </body>
         </html>
     `);
