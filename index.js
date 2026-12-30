@@ -19,8 +19,7 @@ app.post("/validar", (req, res) => {
         keys.delete(key);
         return res.json({ valida: false, motivo: "expirada" });
     }
-    if (info.usada) return res.json({ valida: false, motivo: "usada" });
-    info.usada = true;
+    
     return res.json({ valida: true });
 });
 
