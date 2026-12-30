@@ -36,7 +36,7 @@ app.get("/gerar", (req, res) => {
                     left: 0;
                     width: 100%;
                     height: 100%;
-                    background: url("https://i.imgur.com/OrJXjUp.png") no-repeat center center/cover;
+                    background: url("https://files.catbox.moe/5tv98b.png") no-repeat center center/cover;
                     opacity: 0.35;
                     z-index: -1;
                 }
